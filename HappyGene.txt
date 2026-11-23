@@ -1,0 +1,6 @@
+This is the gene sequence for the Happy Gene:
+ATCGGGTA
+TGGCTATT
+CCGGTAGT
+TTAGATGA
+This is the end of the gene sequence of the Happy Gene.
