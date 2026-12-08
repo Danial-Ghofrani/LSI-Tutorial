@@ -1,18 +1,8 @@
+from tkinter import *
+from translator import translator
+
+
 """Created a function for showing the results and also a GUI window with TK to create the window and get the entry from the user."""
-from tkinter import *
-from translator import translator
-
-
-def show_result():
-    word = query.get()
-    result = translator(word)
-    result_label.config(text=result)
-
-
-
-from tkinter import *
-from translator import translator
-
 
 def show_result():
     word = query.get()

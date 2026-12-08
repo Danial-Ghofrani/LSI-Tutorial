@@ -10,10 +10,6 @@ def translator(word):
 
 # some letters had to be converted to their Persian equivalents!
 #  My keyboard is Arabic because Arabic and Persian share many similar letters while they have different unicodes in python and this was leading to an error!
-
-
-    word = word.strip()
-
     word = word.replace("ي", "ی")
     word = word.replace("ك", "ک")
 
