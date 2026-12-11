@@ -1,0 +1,7 @@
+Species,Length,A,C,G,T,CE,Introns,AT %,CG %
+Caenorhabditis elegans,2607,733,564,563,747,7,5,56.77,43.23
+Canis familiaris,2856,751,585,762,758,4,2,52.84,47.16
+Homo sapiens,2261,646,417,579,619,4,2,55.95,44.05
+Mus musculus,3976,1098,776,941,1161,3,2,56.82,43.18
+Pan paniscus,2855,824,523,704,804,4,2,57.02,42.98
+Vicugna pacos,2307,399,636,702,470,7,5,39.37,60.63

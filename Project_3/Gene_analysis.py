@@ -8,8 +8,7 @@ def find_exon_intron(genome):
     intron_num = genome.count("intron")
     exons = {}
     introns = {}
-    #print('Number of Exons:', exon_num,
-        #'Number of Introns:', intron_num)
+
 
     genome_list = genome.splitlines()
     current_key = None  # for knowing wich sequence we are checking now(keeping the leader while we check the nucleotides for values of the key)
@@ -59,7 +58,7 @@ def count_nuc(genome):
     Number_of_A = genome.count('A')
     Number_of_T = genome.count('T')
     Number_of_N = genome.count('N')
-    count_dic = {'A':Number_of_A, 'T':Number_of_T, 'C':Number_of_C, 'G':Number_of_G, 'N':Number_of_N, 'length': Length}
+    count_dic = {'A':Number_of_A, 'T':Number_of_T, 'C':Number_of_C, 'G':Number_of_G, 'N':Number_of_N, 'length': Length}  # I added the number of N's as the result of this function.
     return count_dic
 
 
@@ -68,26 +67,30 @@ def count_nuc(genome):
 def AT_ratio(genome):
     """ This function calculates the AT ratio of the given sequence"""
     counts = count_nuc(genome)
-    ratio = (counts['A'] + counts['T']) / (counts['length'] counts['N']) *100 
+    ratio = (counts['A'] + counts['T']) / (counts['length'] - counts['N']) *100  # I subtracted the number of N's from the total length so the AT Ratio can be correct.
     return round(ratio, 2)
 
 
-def AT_ratio(genome):
+def CG_ratio(genome):
     """ This function calculates the CG ratio of the given sequence"""
     counts = count_nuc(genome)
-    ratio = (counts['C'] + counts['G']) / (counts['length']  - counts['N']) * 100
+    ratio = (counts['C'] + counts['G']) / (counts['length']  - counts['N']) * 100 # I subtracted the number of N's from the total length so the GC Ratio can be correct.
     return round(ratio, 2)
 
 
 
-def N_ration(genome):
+def N_ratio(genome):
     """ This function calculates the CG ratio of the given sequence"""
     counts = count_nuc(genome)
     ratio = counts['N'] / counts['length'] * 100
+    return round(ratio, 2)
 
 
 
 def len_intron_exon(seq_dict):
+    '''This function gets a dictionarz of sequences and 
+    calculates the length for each sequence.
+    Used for Exom and Intron dictionaries.'''
     result = {}
     for key, value in seq_dict.items():
         result[key] = ""
