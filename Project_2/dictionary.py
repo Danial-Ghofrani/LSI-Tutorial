@@ -49,6 +49,8 @@ language_dic_EP = {
 }
 
 
+# making Persian words the keys and their English translations the values.
+
 PE_language_dic = {}
 
 for key, value in language_dic_EP.items():

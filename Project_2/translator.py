@@ -9,7 +9,7 @@ def translator(word):
     word = word.strip()
 
 # some letters had to be converted to their Persian equivalents!
-#  My keyboard is Arabic because Arabic and Persian share many similar letters while they have different unicodes in python and this was leading to an error!
+#My keyboard is Arabic because Arabic and Persian share many similar letters while they have different unicodes in python and this was leading to an error!
     word = word.replace("ي", "ی")
     word = word.replace("ك", "ک")
 
@@ -22,25 +22,24 @@ def translator(word):
     # We first check if the word or character is in our dictionary:
     # English to Persian
     for key, value in language_dic_EP.items():
-        if word.lower() == key.lower():
+        if word.upper() == key.upper():
             return value
 
-    # We first check if the word or character is in our dictionary:
     # Persian to English 
     if word in PE_language_dic:
         return PE_language_dic[word]
 
-    # Here we check if the person forgot to change the language of keyboard and wrote their word in their language with english keyboard or the opposite!
     # English to Persian
+    # This command goes through the word letter by letter and Checks if the letter is in our dictionary.
     if all(letter in language_dic_EP for letter in word_upper):
         result = ""
+        # We make an empty string and we build the translated word letter by letter
 
         for letter in word_upper:
             result += language_dic_EP[letter]
 
         return result
     
-    # Here we check if the person forgot to change the language of keyboard and wrote their word in their language with english keyboard or the opposite!
     # Persian to English 
     if all(letter in PE_language_dic for letter in word):
         result = ""

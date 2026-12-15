@@ -1,8 +1,8 @@
                                                                              ID   Type  Length   A   C   G   T  Number of exons  Number of introns  AT_ratio
-                                                                           Gene   Gene    2856 751 585 762 758              4.0                2.0  0.528361
-                    >ENSCAFG00000002856:ENSCAFT00000004569.3 cds:protein_coding   Exon     318 104  60  90  64              NaN                NaN  0.528302
->ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000296668 exon:protein_coding   Exon     126  20  33  48  25              NaN                NaN  0.357143
->ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000031066 exon:protein_coding   Exon     177  54  33  53  37              NaN                NaN  0.514124
->ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000031069 exon:protein_coding   Exon    1027 323 157 202 345              NaN                NaN  0.650438
-               >ENSCAFG00000002856:ENSCAFT00000004569.3 intron 1:protein_coding Intron    1084 210 282 340 252              NaN                NaN  0.426199
-               >ENSCAFG00000002856:ENSCAFT00000004569.3 intron 2:protein_coding Intron     124  40  20  29  35              NaN                NaN  0.604839
+                                                                           Gene   Gene    2856 751 585 762 758              4.0                2.0     52.84
+                    >ENSCAFG00000002856:ENSCAFT00000004569.3 cds:protein_coding   Exon     318 104  60  90  64              NaN                NaN     52.83
+>ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000296668 exon:protein_coding   Exon     126  20  33  48  25              NaN                NaN     35.71
+>ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000031066 exon:protein_coding   Exon     177  54  33  53  37              NaN                NaN     51.41
+>ENSCAFG00000002856:ENSCAFT00000004569.3 ENSCAFE00000031069 exon:protein_coding   Exon    1027 323 157 202 345              NaN                NaN     65.04
+               >ENSCAFG00000002856:ENSCAFT00000004569.3 intron 1:protein_coding Intron    1084 210 282 340 252              NaN                NaN     42.62
+               >ENSCAFG00000002856:ENSCAFT00000004569.3 intron 2:protein_coding Intron     124  40  20  29  35              NaN                NaN     60.48

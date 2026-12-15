@@ -25,7 +25,7 @@ def load_files():
     os.makedirs("result", exist_ok=True)
 
     # Save the results inside the result folder
-    df.to_csv(os.path.join("result", "results.csv"), index=False)
+    df.to_csv(os.path.join("result", "results.csv"), index=False) # index false prevents Pandas from adding an unnecessary extra column containing row numbers to your CSV file.
     
 
     print(df)
@@ -40,7 +40,18 @@ def output_results(genome, filename):
     gene_counts = Gene_analysis.count_nuc(clean_gene)
 
     # Extract the scientific name from the filename
+
+    species_names = {
+    "Canis familiaris": "Domestic dog",
+    "Homo sapiens": "Human",
+    "Mus musculus": "House mouse",
+    "Vicugna pacos": "Alpaca",
+    "Caenorhabditis elegans": "Roundworm",
+    "Pan paniscus": "Bonobo"
+    }
+
     species = filename.replace("_CYC.txt", "").replace("_", " ")
+    common_name = species_names.get(species, species)
 
     row = {
         "Species": species,

@@ -11,7 +11,7 @@ def find_exon_intron(genome):
 
 
     genome_list = genome.splitlines()
-    current_key = None  # for knowing wich sequence we are checking now(keeping the leader while we check the nucleotides for values of the key)
+    current_key = None  # for knowing wich sequence we are checking now(keeping the id while we check the nucleotides for values of the key)
     Current_dictionary = None # for choosing which dictionary to use ? exons or introns?
     
     
@@ -19,7 +19,7 @@ def find_exon_intron(genome):
         if "exon" in line or "cds" in line:
             Current_dictionary = exons
             current_key = line
-            exons[current_key] = ""  # We make an empty string as the value of the key so later on we can change it to the sequence of this exom
+            exons[current_key] = ""  # We make an empty string as the value of the key so later on we can change it to the sequence of this exon
 
             
         
@@ -28,7 +28,7 @@ def find_exon_intron(genome):
             current_key = line
             introns[current_key] = ""  # same as what we did with exons.
 
-        elif line.startswith(('A', "T", "C", "G", 'N')) and Current_dictionary is not None: # this line was added because in the begining of the file we have nucleotides and the current dictionary is None and it raises an error. 
+        elif line.startswith(('A', "T", "C", "G", 'N')) and Current_dictionary is not None: # this line was added because in the begining of the file we have nucleotides and the current dictionary is None and it raises an error.  # we added N to this part
             Current_dictionary[current_key] += line
                                     # to add the sequence as the key of the exon or intron we found and also add the next lines sequences to it until we find the next exon or intron.
         else:
@@ -42,7 +42,7 @@ def clean_genome(genome):
     genome_list = genome.splitlines()
     clean_list = []
     for line in genome_list:
-        if line.startswith(("A", "T", "C", "G", 'N')):
+        if line.startswith(("A", "T", "C", "G", 'N')): # we added N to this part
             clean_list.append(line)
             
         else:
@@ -57,7 +57,7 @@ def count_nuc(genome):
     Number_of_C = genome.count('C')
     Number_of_A = genome.count('A')
     Number_of_T = genome.count('T')
-    Number_of_N = genome.count('N')
+    Number_of_N = genome.count('N')                     # we added N to this part
     count_dic = {'A':Number_of_A, 'T':Number_of_T, 'C':Number_of_C, 'G':Number_of_G, 'N':Number_of_N, 'length': Length}  # I added the number of N's as the result of this function.
     return count_dic
 
@@ -80,7 +80,7 @@ def CG_ratio(genome):
 
 
 def N_ratio(genome):
-    """ This function calculates the CG ratio of the given sequence"""
+    """ This function calculates the N ratio of the given sequence"""
     counts = count_nuc(genome)
     ratio = counts['N'] / counts['length'] * 100
     return round(ratio, 2)
@@ -88,7 +88,7 @@ def N_ratio(genome):
 
 
 def len_intron_exon(seq_dict):
-    '''This function gets a dictionarz of sequences and 
+    '''This function gets a dictionaries of sequences and 
     calculates the length for each sequence.
     Used for Exom and Intron dictionaries.'''
     result = {}
@@ -97,6 +97,12 @@ def len_intron_exon(seq_dict):
     
         result[key] = count_nuc(value)
     return result
+
+        # Example output:
+        # {
+        #     "exon 1": {"A": 1, "T": 2, "C": 1, "G": 2, "length": 6},
+        #     "exon 2": {"A": 2, "T": 2, "C": 1, "G": 1, "length": 6}
+        # }
 
 
 
